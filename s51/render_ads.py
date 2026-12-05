@@ -87,6 +87,26 @@ def bingo(w, h):
 P['ad_bingo_feed'] = (1080, 1350, bingo(1080, 1350))
 P['ad_bingo_historia'] = (1080, 1920, bingo(1080, 1920))
 
+# ---------- Juntas v2 (sala llena, foto de Francisca) ----------
+def juntas(w, h):
+    src = Image.open('/home/claude/ads/sala_llena.jpg').convert('RGB')
+    story = h > 1500
+    im = grade(fit(src, w, h, .5, .55, 1.0), sat=1.04, con=1.06)
+    top = 96 if story else 60
+    return page(w, h, f"""
+<img class=abs src="{uri(im)}" style="inset:0">
+<div class=abs style="inset:0;background:linear-gradient(180deg,rgba(11,10,13,.82) 0,rgba(11,10,13,.45) {22 if story else 24}%,rgba(11,10,13,0) {38 if story else 36}%,rgba(11,10,13,0) {48 if story else 44}%,rgba(11,10,13,.9) {64 if story else 62}%,{INK} {78 if story else 80}%)"></div>
+<img class=abs src="{LOGO}" style="left:64px;top:{top}px;width:190px">
+<div class="k abs" style="right:64px;top:{top+18}px">diciembre · 2° piso</div>
+<div class=abs style="left:64px;right:64px;bottom:{150 if story else 80}px">
+ <div class=t style="font-size:{140 if story else 124}px">la junta de<br>fin de año, acá.</div>
+ <div class=s style="margin:26px 0 38px">el 2° piso para tu grupo, desde 25 personas.</div>
+ <div class=offer><div class=oi>parrillada para compartir, schop<br>o trago, bebida y karaoke</div><div class=op>$20.000</div></div>
+ <div style="margin-top:36px;display:flex;align-items:center;justify-content:space-between"><span class=btn>cotiza por whatsapp</span><span class=foot>por persona</span></div>
+</div>""")
+P['ad_juntas_feed'] = (1080, 1350, juntas(1080, 1350))
+P['ad_juntas_historia'] = (1080, 1920, juntas(1080, 1920))
+
 if __name__ == '__main__':
     import sys
     only = sys.argv[1].split(',') if len(sys.argv) > 1 else []
@@ -97,3 +117,4 @@ if __name__ == '__main__':
             pg = br.new_page(viewport={'width': w, 'height': h}); pg.set_content(html); pg.wait_for_timeout(300)
             pg.screenshot(path=str(OUT / f'{n}.jpg'), type='jpeg', quality=92); pg.close(); print('ok', n)
         br.close()
+
